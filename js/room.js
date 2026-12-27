@@ -1,11 +1,11 @@
 import {asset} from './network.js'
 import {mountDial} from './dial.js'
-import {geometry} from './binary.js'
-import {lightCache} from './light-cache.js'
+import {geometry} from './binary.js?v=light2'
+import {lightCache} from './light-cache.js?v=light2'
 import * as T from '../vendor/three.module.min.js'
 import {createFir} from './fir.js'
 import {snowWindow} from './snow.js'
-const groups=[["shelf",[62555,256176]],["walls",[54460,240468]],["sofa",[87203,461184]],["chair",[16326,75576]],["books",[61311,227043]],["coffee",[24320,120888]],["porcelain",[76906,386532]],["snow",[192,570]],["rug",[2893,14202]],["knit",[211093,1002912]],["embers",[5212,11004]],["garland",[15244,51600]],["glass",[32436,140688]]]
+const groups=[["shelf",[62555,256176]],["walls",[54460,240468]],["sofa",[49514,250800]],["chair",[11480,51000]],["books",[29616,98160]],["coffee",[5032,20226]],["porcelain",[63723,316056]],["snow",[192,570]],["rug",[2893,14202]],["knit",[211093,1002912]],["embers",[5212,11004]],["garland",[15244,51600]],["glass",[14890,46728]]]
 const $=s=>document.querySelector(s),out=$('output'),canvas=$('canvas'),pic=$('img'),live=$('#live'),still=$('#still'),compare=$('#compare'),sep=$('#sep')
 const home={yaw:.083308,tilt:.32909,zoom:2.04},clamp=T.MathUtils.clamp
 const params=new URLSearchParams(location.search); if(params.has('clean')){$('footer').hidden=$('.menu').hidden=true}
@@ -114,7 +114,7 @@ async function init(){
    glass=mesh
    const feet=[],slab=[],ix=geo.index.array
    for(let i=0;i<ix.length;i+=3){
-    const sub=i>=119196?slab:feet
+    const sub=i>=25236?slab:feet
     sub.push(ix[i],ix[i+1],ix[i+2])
    }
    const lower=geo.clone();lower.setIndex(feet);geo.setIndex(slab)

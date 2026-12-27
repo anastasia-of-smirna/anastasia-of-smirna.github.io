@@ -7,7 +7,7 @@ export function lightCache(names,renderer){
  function load(slot){
   if(!sets.has(slot)){
    const promise=Promise.all(names.map(async name=>{
-    const map=await retry(()=>loader.loadAsync('assets/room/'+slot+'/'+name+'.webp'))
+    const map=await retry(()=>loader.loadAsync('assets/room/'+slot+'/'+name+'.webp?v=light2'))
     map.colorSpace=T.SRGBColorSpace
     map.anisotropy=anisotropy
     return [name,map]

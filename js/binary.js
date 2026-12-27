@@ -7,7 +7,7 @@ export async function unpack(url){
 
 // Five delta-coded vertex channels followed by delta-coded triangle indices.
 export async function geometry(name,count,length){
- const bytes=new Uint8Array(await unpack('assets/room/'+name+'.bin'))
+ const bytes=new Uint8Array(await unpack('assets/room/'+name+'.bin?v=light2'))
  let cursor=0
  function delta(){
   let n=0,shift=0,b
