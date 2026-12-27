@@ -5,11 +5,19 @@
 <div class="menu" role="navigation" aria-label="Разделы"><a href="index.html">Комната</a> / <a href="skills.html">Навыки</a> / <a href="case.html">Кейс</a> / <a aria-current="page" href="contacts.html">Контакты</a></div><main><svg class="portrait" viewBox="62 44 900 980" role="img" aria-label="Анастасия с ноутбуком">
 <defs><clipPath id="portrait-cut">
 <circle cx="512" cy="575" r="444"/>
-<path d="M310 265 Q318 160 394 112 Q430 84 467 70 C500 61 536 72 561 103 C600 73 662 106 693 172 Q728 225 726 290 Z"/>
+<path d="M304 273 Q301 219 317 181 Q336 148 368 122 Q403 93 451 71 Q476 66 503 68 Q541 69 561 91 C602 63 669 102 702 172 Q730 220 728 280 Z"/>
 </clipPath></defs>
 <image href="assets/portrait.webp?v=2" width="1024" height="1024" clip-path="url(#portrait-cut)"/>
 </svg><section><h1>Анастасия<br>Смирнова</h1>
+<p class="role">3D Technical Artist · Blender · Python · WebGL</p>
+<p class="birth"><time datetime="1991-10-31">31.10.1991</time> <span id="age">(35 лет)</span></p>
+<h2>Образование</h2>
 <p><b>2014</b> Университет ИТМО. Магистр «223200 Техническая физика».</p>
 <p><b>2024</b> ВШЭ. Профессиональная переподготовка по программе «Психолог-консультант».</p>
-<address><a href="https://t.me/anastasia_of_smirna">Telegram · @anastasia_of_smirna <span>↗</span></a>
-</address></section></main></html>
+<address><strong>Напишите мне:</strong><a href="https://t.me/anastasia_of_smirna">Telegram · @anastasia_of_smirna <span>↗</span></a>
+</address></section></main><script>
+const now=new Date()
+const years=now.getFullYear()-1991-Number(now.getMonth()<9||(now.getMonth()===9&&now.getDate()<31))
+const unit=new Intl.PluralRules('ru').select(years)
+document.getElementById('age').textContent='('+years+' '+({one:'год',few:'года',many:'лет'}[unit])+')'
+</script></html>

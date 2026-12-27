@@ -1,7 +1,7 @@
 import './toy.js'
 const icons=["assets/icons/Blender.webp","assets/icons/Python.webp","assets/icons/Unity.webp","assets/icons/Figma.webp","assets/icons/OpenCV.webp","assets/icons/ai.webp"]
 const skills=[
- ['Blender',0,`<p><b>2026</b> Эти игрушки созданы с помощью GeoNodes и GPT Astra 6.3.</p><p><b>2019</b> Создание пропсов, рендеров, текстур. Blender, Substance Painter, Substance Designer.</p><a href="https://anastasia_of_smirna.artstation.com" target="_blank" rel="noopener">ArtStation ↗</a>`],
+ ['Blender',0,`<p><b>2026</b> Эти игрушки созданы с помощью GeoNodes и GPT Astra 6.3.</p><p><b>2019</b> Создание пропсов, рендеров, текстур. Blender, Substance Painter, Substance Designer.</p><a href="https://anastasia_of_smirna.artstation.com" target="_blank" rel="noopener" class="artstation"><svg aria-hidden="true" viewBox="0 0 32 28" width="24" height="21" fill="#13aff0"><path d="M0 20h21l4.5 7.7H6.3c-1.4 0-2.3-.6-3-1.8zM11 0h8c1.6 0 2.6.8 3.4 2.2l9 15.6c.8 1.4.8 2.6 0 4L28 27zM2 17 9.5 4l7.6 13z"/></svg>ArtStation ↗</a>`],
  ['Python',3,`<p><b>2020–2025</b> Полная автоматизация пайплайна создания и обработки 3D-меша, запекания текстур и сохранения в разные форматы данных.</p><p>Стек — Python (PyTorch, YOLO, NumPy, OpenCV, bpy).</p><a href="case.html">Смотреть кейс →</a>`],
  ['Unity',2,`<p><b>2020–2025</b> Написание API для Unity (мобильное приложение), кастомные Standard-шейдеры, обработка событий сцены, AR.</p>`],
  ['Графические редакторы',1,`<p><b>2020–2025</b> Figma</p><p><b>2017–2018</b> Сотрудничество с проектами ЭКСМО и ПостНаука (инфографика, иллюстрации, обложки для книг).</p><p><b>2016</b> Фриланс 2D (иллюстрация, реклама, дизайн — Photoshop, Illustrator).</p>`],

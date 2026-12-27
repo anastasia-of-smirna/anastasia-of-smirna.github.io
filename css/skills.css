@@ -32,3 +32,4 @@ main{width:91%}#stage{display:flex;flex-direction:column;min-height:0;gap:20px;p
 #toy.held{cursor:grabbing}
 .filament{position:absolute;top:0;transform:translateX(-50%);pointer-events:none;width:3px;border:1px solid #a6854fb5;border-top:none;border-radius:0 0 3px 3px}
 @media(max-width:960px){.filament{mask-image:linear-gradient(black,transparent 2vh,transparent max(58px,8vh),black max(68px,10vh))}}
+#copy a.artstation{display:inline-flex;align-items:center;gap:.42em} .artstation svg{width:1.24em;height:auto}
