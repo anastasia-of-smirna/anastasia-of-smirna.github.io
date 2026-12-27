@@ -310,14 +310,50 @@ async function init(){
   ray.far=hit.distance
   return !ray.intersectObjects(roomMeshes,false).length
  }
+ const fingers=new Map()
+ let pinch=null
+ function distance(){
+  const [a,b]=fingers.values()
+  return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))
+ }
+ function beginDrag(id,x,y,moved){
+  drag={id,x,y,yaw:state.yaw,tilt:state.tilt,moved}
+ }
+ function endPointer(e){
+  if(drag?.id===e.pointerId)drag=null
+  if(!fingers.delete(e.pointerId))return
+  pinch=null
+  if(fingers.size===1){
+   // Continue rotating from the remaining finger, but never treat it as a tap.
+   const [[id,p]]=fingers
+   beginDrag(id,p.x,p.y,true)
+  }
+ }
  canvas.onpointerdown=e=>{
-  if(mode==='still'||!e.isPrimary||e.button!==0)return
+  const touch=e.pointerType==='touch'&&mode==='live'
+  if(mode==='still'||e.button!==0||(!touch&&!e.isPrimary)||fingers.size>=2)return
   canvas.setPointerCapture(e.pointerId)
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:state.yaw,tilt:state.tilt,moved:false}
+  if(touch){
+   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+   if(fingers.size===2){
+    drag=null
+    pinch={distance:distance(),zoom:state.zoom}
+    return
+   }
+  }
+  beginDrag(e.pointerId,e.clientX,e.clientY,false)
   if(mode==='compare')move(e)
  }
- canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null}
+ canvas.onlostpointercapture=canvas.onpointercancel=endPointer
  canvas.onpointermove=e=>{
+  if(fingers.has(e.pointerId)){
+   fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+   if(pinch){
+    state.zoom=clamp(pinch.zoom*distance()/pinch.distance,.76,home.zoom*2)
+    schedule()
+    return
+   }
+  }
   if(drag?.id!==e.pointerId)return
   if(mode==='compare')return move(e)
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
@@ -328,9 +364,9 @@ async function init(){
   schedule()
  }
  canvas.onpointerup=e=>{
-  if(drag?.id!==e.pointerId)return
+  if(drag?.id!==e.pointerId)return endPointer(e)
   const tap=!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6
-  drag=null
+  endPointer(e)
   if(tap&&mode==='live'){
    aim(e)
    if(hitsLamp())changeLight('lampOn')
