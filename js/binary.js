@@ -1,5 +1,6 @@
+import {asset} from './network.js'
 export async function unpack(url){
- const response=await fetch(url)
+ const response=await asset(url)
  if(!response.ok)throw Error('Не удалось загрузить '+url)
  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
 }

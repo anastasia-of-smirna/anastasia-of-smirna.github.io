@@ -1,3 +1,4 @@
+import {retry} from './network.js'
 import * as T from '../vendor/three.module.min.js'
 const loader=new T.TextureLoader()
 export function lightCache(names,renderer){
@@ -6,7 +7,7 @@ export function lightCache(names,renderer){
  function load(slot){
   if(!sets.has(slot)){
    const promise=Promise.all(names.map(async name=>{
-    const map=await loader.loadAsync('assets/room/'+slot+'/'+name+'.webp')
+    const map=await retry(()=>loader.loadAsync('assets/room/'+slot+'/'+name+'.webp'))
     map.colorSpace=T.SRGBColorSpace
     map.anisotropy=anisotropy
     return [name,map]

@@ -1,3 +1,4 @@
+import {retry} from './network.js'
 import * as T from '../vendor/three.module.min.js'
 const frost='assets/room/frost.webp'
 export async function snowWindow(renderer){
@@ -62,7 +63,7 @@ uniforms.widthPx.value=640
 uniforms.high.value.set('#091326').convertLinearToSRGB()
 uniforms.low.value.set('#526983').convertLinearToSRGB()
 uniforms.brightness.value=1.1
-const ice=await new T.TextureLoader().loadAsync(frost)
+const ice=await retry(()=>new T.TextureLoader().loadAsync(frost))
 return {sky:target.texture,ice,draw(dt){
  uniforms.time.value+=dt*.49
  renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null)

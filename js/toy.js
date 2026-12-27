@@ -1,3 +1,4 @@
+import {retry} from './network.js'
 import * as T from '../vendor/three.module.min.js'
 const el=document.getElementById('toy'),line=document.createElement('div')
 line.className='filament';document.body.append(line)
@@ -21,7 +22,7 @@ async function environment(){
 }
 const hdr=environment(),loader=new T.TextureLoader()
 async function material(key){
- const [map,normalMap,rm]=await Promise.all(['Base','Normal','RM'].map(k=>loader.loadAsync('assets/toys/'+key+k+'.webp')))
+ const [map,normalMap,rm]=await Promise.all(['Base','Normal','RM'].map(k=>retry(()=>loader.loadAsync('assets/toys/'+key+k+'.webp'))))
  map.colorSpace=T.SRGBColorSpace
  const cap=key==='Brass'
  return new T.MeshPhysicalMaterial({map,normalMap,roughnessMap:rm,metalnessMap:rm,metalness:1,roughness:1,clearcoat:cap?0:.57,clearcoatRoughness:.12,clearcoatNormalMap:normalMap})

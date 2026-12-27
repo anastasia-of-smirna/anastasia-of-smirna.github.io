@@ -1,3 +1,4 @@
+import {asset} from './network.js'
 import {mountDial} from './dial.js'
 import {geometry} from './binary.js'
 import {lightCache} from './light-cache.js'
@@ -59,7 +60,7 @@ async function init(){
  const [snow,initial,buffers,fragmentShader]=await Promise.all([
   snowWindow(renderer),lights.load(0),
   Promise.all(groups.map(([name,[count,length]])=>geometry(name,count,length))),
-  fetch('shaders/hearth.glsl').then(r=>r.text())
+  asset('shaders/hearth.glsl').then(r=>r.text())
  ])
  snow.draw(0)
  let glass,legs
