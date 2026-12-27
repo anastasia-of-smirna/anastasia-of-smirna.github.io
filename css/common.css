@@ -1,0 +1,14 @@
+@font-face{font-family:manrope;font-weight:300;font-display:swap;src:url(../assets/fonts/manrope-latin-300-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:manrope;font-weight:300;font-display:swap;src:url(../assets/fonts/manrope-cyrillic-300-normal.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:manrope;font-weight:600;font-display:swap;src:url(../assets/fonts/manrope-latin-600-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:manrope;font-weight:600;font-display:swap;src:url(../assets/fonts/manrope-cyrillic-600-normal.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:manrope;font-weight:800;font-display:swap;src:url(../assets/fonts/manrope-latin-800-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:manrope;font-weight:800;font-display:swap;src:url(../assets/fonts/manrope-cyrillic-800-normal.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:ibm-plex-mono;font-weight:500;font-display:swap;src:url(../assets/fonts/ibm-plex-mono-latin-500-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:ibm-plex-mono;font-weight:500;font-display:swap;src:url(../assets/fonts/ibm-plex-mono-cyrillic-500-normal.woff2);unicode-range:U+0400-052F}
+.menu{height:clamp(68px,11svh,110px);display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.25vw,24px);font:600 clamp(14px,1.12vw,19px) manrope,sans-serif;color:#a39d99;position:relative;z-index:3}
+.menu a{color:#383435;text-decoration:none;font-weight:300;position:relative}
+.menu a:hover{color:#b74327}
+.menu [aria-current]{font-weight:800;color:#201f22}
+.menu [aria-current]:after{content:'';position:absolute;top:calc(100% + 7px);left:50%;width:5px;height:5px;background:#ee694c;border-radius:50%}
+@media(max-width:400px){.menu{font-size:13px;gap:6px}}

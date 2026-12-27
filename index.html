@@ -1,0 +1,18 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Зимняя комната · Ida</title>
+<link rel="icon" href="assets/icons/Blender.webp">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/room.css">
+
+<main><canvas></canvas><img hidden src="" alt="Cycles"><div hidden id="sep"></div></main>
+<div hidden><button class=active id=live disabled>Three.js</button><button hidden id=compare disabled>Сравнить</button><button hidden id=still>Cycles</button><button id=reset title="Вернуть исходный ракурс">↺ Вид</button><button id=hide title="Скрыть панель · H">H</button></div><div class="menu" role="navigation" aria-label="Разделы"><a aria-current="page" href="index.html">Комната</a> / <a href="skills.html">Навыки</a> / <a href="case.html">Кейс</a> / <a href="contacts.html">Контакты</a></div>
+
+<div id="dial" role="group" aria-label="Свет в комнате" hidden>
+<button class="sector" id="firSwitch" style="--angle:0deg" aria-label="Ёлка" title="Ёлка" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 2 9 11h14ZM11 11l-5 7h20l-5-7M9 18l-6 8h26l-6-8M14 26v4h4v-4"/></svg></button>
+<button class="sector" style="--angle:90deg" id="lampSwitch" aria-pressed="false" title="Лампа" aria-label="Лампа"><svg viewBox="0 0 32 32"><circle cx="16" cy="13.5" r="11.5"/><path d="M8 24h16l2 5H6Z"/></svg></button>
+<button class="sector" id="fireSwitch" style="--angle:180deg" aria-label="Камин" title="Камин" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M12 30C3 27 3 17 7 11q1 5 5 7C9 11 15 5 18 2c0 7 6 9 4 16q3-2 3-7c5 8 3 16-5 19"/></svg></button>
+<button class="sector" style="--angle:270deg" id="garlandSwitch" data-independent aria-pressed="false" title="Настенная гирлянда" aria-label="Гирлянда"><svg viewBox="0 0 32 32"><path d="M1 7Q16 17 31 7M5 10v3m11-1v5m11-7v3"/><ellipse cx="5" cy="17" rx="3" ry="4"/><ellipse cx="16" cy="21" rx="3" ry="4"/><ellipse cx="27" cy="17" rx="3" ry="4"/></svg></button>
+<button id="master" role="switch" aria-label="Весь свет" aria-checked="false">ON</button>
+</div>
+
+<footer><output>Загрузка комнаты…</output></footer>
+<script type="module" src="js/room.js"></script></body></html>
